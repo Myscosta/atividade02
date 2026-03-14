@@ -104,10 +104,69 @@ namespace WindowsFormsApp1
             {
                 qtdDias = 30;
 
-                MessageBox.Show(" O mês digitado " + " tem" + qtdDias + " dias");
+                MessageBox.Show(" O mês digitado " + " tem " + qtdDias + " dias");
             }
 
 
+
+        }
+
+        private void btnAproFinal_Click(object sender, EventArgs e)
+        {
+            string nomeAluno = textCampo1.Text;
+            double nota1 = 0;
+            double nota2 = 0;
+            double nota3 = 0;
+            double media = 0;
+
+            if (double.TryParse(textCampo2.Text, out nota1) && double.TryParse(textCampo3.Text, out nota2)
+                 && double.TryParse(textCampo4.Text, out nota3))
+            {
+                media = (nota1 + nota2 + nota3) / 3;
+
+                if ( media >= 7 )
+                {
+                    MessageBox.Show("Olá " + nomeAluno + " sua média é  " + media + " vc está aprovado");
+                }
+               if  (media < 7)
+                {
+                    MessageBox.Show("Olá " + nomeAluno + " sua média é " + media + " vc está reprovado");
+                }
+            }
+            
+        }
+
+        private void btnAumentSalario_Click(object sender, EventArgs e)
+        {
+            double salario = 0;
+            double porcentagem = 0;
+            double aumento = 0;
+            double novoSalario = 0;
+
+            salario = (double.Parse(textCampo1.Text));
+            {
+                if (salario < 1000)
+                {
+                    porcentagem = 0.20;
+                }
+                else if (salario <= 2000)
+                {
+                    porcentagem = 0.15;
+                }
+                else
+                {
+                    porcentagem = 0.10;
+                }
+                aumento = salario * porcentagem;
+                novoSalario = salario + aumento;
+            }
+            {
+                MessageBox.Show("seu salario atual é " + novoSalario);
+            }
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
 
         }
     }
